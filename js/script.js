@@ -43,6 +43,18 @@ document.addEventListener('DOMContentLoaded', function () {
         showSlide(currentIndex);
     }
 
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + siteData.length) % siteData.length;
+        showSlide(currentIndex);
+    }
+
+    // Attach event listeners to navigation buttons
+    const prevBtn = document.querySelector('.carousel-prev');
+    const nextBtn = document.querySelector('.carousel-next');
+
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
     function openModal(index) {
         const modalContent = document.getElementById('modalContent');
         modalContent.innerHTML = `
