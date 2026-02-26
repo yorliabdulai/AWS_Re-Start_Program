@@ -49,6 +49,19 @@ header {
     pointer-events: all;
     cursor: pointer;
     z-index: 1; /* Placed above images */
+    border: none;
+    appearance: none;
+    line-height: 1;
+    transition: background-color 0.3s;
+}
+
+.carousel-prev:hover, .carousel-next:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.carousel-prev:focus-visible, .carousel-next:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
 }
 
 .carousel-prev {
