@@ -27,20 +27,27 @@ document.addEventListener('DOMContentLoaded', function () {
     ];
 
     function showSlide(index) {
-        if (!isTransitioning) {
-            isTransitioning = true;
-            const newTransformValue = -index * 100 + '%';
-            carousel.style.transform = `translateX(${newTransformValue})`;
+        isTransitioning = true;
+        const newTransformValue = -index * 100 + '%';
+        carousel.style.transform = `translateX(${newTransformValue})`;
 
-            setTimeout(() => {
-                isTransitioning = false;
-            }, 500);
-        }
+        setTimeout(() => {
+            isTransitioning = false;
+        }, 500);
     }
 
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
-        showSlide(currentIndex);
+        if (!isTransitioning) {
+            currentIndex = (currentIndex + 1) % siteData.length;
+            showSlide(currentIndex);
+        }
+    }
+
+    function prevSlide() {
+        if (!isTransitioning) {
+            currentIndex = (currentIndex - 1 + siteData.length) % siteData.length;
+            showSlide(currentIndex);
+        }
     }
 
     function openModal(index) {
@@ -67,6 +74,10 @@ document.addEventListener('DOMContentLoaded', function () {
             openModal(index);
         });
     });
+
+    // Attach click event listeners to navigation buttons
+    document.querySelector('.carousel-prev').addEventListener('click', prevSlide);
+    document.querySelector('.carousel-next').addEventListener('click', nextSlide);
 
     setInterval(nextSlide, 5000);
 });
