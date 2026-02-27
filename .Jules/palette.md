@@ -1,0 +1,3 @@
+## 2024-10-24 - Structural Trap in Interactive Elements
+**Learning:** Placing interactive navigation controls (buttons) inside the container they manipulate (the sliding track) causes critical interaction failures. The buttons move out from under the pointer, breaking click sequences.
+**Action:** Always place navigation controls in a static container *sibling* to the moving content, not *inside* it. Verify button stability during animation.
