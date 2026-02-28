@@ -1,0 +1,3 @@
+## 2024-05-24 - Carousel Controls and Accessibility
+**Learning:** Carousel navigation controls (next/prev arrows) need to be structurally separated from the sliding track container in the DOM. If they are inside the sliding track, they will move during CSS transforms, making them unusable. Additionally, icon-only controls must use proper `<button>` elements with `aria-label` attributes for screen readers, and require `:focus-visible` styles for keyboard navigation visibility.
+**Action:** When building or fixing carousels, always verify that the controls are siblings to the track (not children), use semantic `<button>` elements with ARIA labels if icon-only, and provide clear keyboard focus indicators.
