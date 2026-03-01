@@ -1,0 +1,3 @@
+## 2026-03-01 - Carousel Navigation Scope Issue
+**Learning:** Found a critical bug where inline `onclick="nextSlide()"` handlers on carousel navigation buttons failed because `nextSlide` was scoped inside `DOMContentLoaded`, throwing a ReferenceError. Also noted that `prevSlide` was missing entirely, and buttons lacked keyboard focus indicators (`:focus-visible`) and semantic structure.
+**Action:** Always bind event listeners directly within the JS script (e.g., using `addEventListener`) rather than relying on inline `onclick` attributes, especially when functions are scoped locally. Ensure all interactive UI elements are semantic `<button>` tags with `aria-label`s and visible focus states.
