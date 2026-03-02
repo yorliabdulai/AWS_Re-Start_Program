@@ -43,6 +43,11 @@ document.addEventListener('DOMContentLoaded', function () {
         showSlide(currentIndex);
     }
 
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + siteData.length) % siteData.length;
+        showSlide(currentIndex);
+    }
+
     function openModal(index) {
         const modalContent = document.getElementById('modalContent');
         modalContent.innerHTML = `
@@ -67,6 +72,16 @@ document.addEventListener('DOMContentLoaded', function () {
             openModal(index);
         });
     });
+
+    const prevButton = document.querySelector('.carousel-prev');
+    if (prevButton) {
+        prevButton.addEventListener('click', prevSlide);
+    }
+
+    const nextButton = document.querySelector('.carousel-next');
+    if (nextButton) {
+        nextButton.addEventListener('click', nextSlide);
+    }
 
     setInterval(nextSlide, 5000);
 });

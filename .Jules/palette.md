@@ -1,0 +1,3 @@
+## 2024-05-15 - Carousel Structure & Accessibility
+**Learning:** Carousel navigation buttons must be structurally separated from the sliding track container in the DOM. If placed inside the transformed element, buttons will slide with the content, making them inaccessible during transitions and breaking their static positioning. Furthermore, icon-only buttons require explicit `aria-label` attributes and visible `:focus-visible` states for proper screen reader and keyboard accessibility.
+**Action:** Always place absolute/fixed positioned interactive elements outside of containers that undergo CSS `transform`. Ensure all icon-only buttons receive descriptive ARIA labels and define clear focus outlines.
