@@ -1,0 +1,3 @@
+## 2024-05-15 - Carousel Controls Displacement & Accessibility
+**Learning:** Nesting navigation controls (prev/next buttons) inside a sliding track container causes them to physically move out of view during CSS `transform: translateX()` transitions. Additionally, using `<div>` or `<span>` elements for controls without `role="button"`, `tabindex`, and `keydown` handlers breaks keyboard accessibility for screen reader users.
+**Action:** Always structurally separate the static navigation controls from the sliding track in the DOM. When converting non-semantic elements to interactive controls, ensure `role="button"`, `tabindex="0"`, `:focus-visible` styles, and explicit `Enter`/`Space` keyboard listeners are applied.

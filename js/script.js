@@ -43,6 +43,11 @@ document.addEventListener('DOMContentLoaded', function () {
         showSlide(currentIndex);
     }
 
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + siteData.length) % siteData.length;
+        showSlide(currentIndex);
+    }
+
     function openModal(index) {
         const modalContent = document.getElementById('modalContent');
         modalContent.innerHTML = `
@@ -55,10 +60,10 @@ document.addEventListener('DOMContentLoaded', function () {
         siteModal.style.display = 'block';
     }
 
-    window.closeModal = function () {
+    function closeModal() {
         const siteModal = document.getElementById('siteModal');
         siteModal.style.display = 'none';
-    };
+    }
 
     // Attach click event listeners to carousel items
     const carouselItems = document.querySelectorAll('.carousel-item');
@@ -66,6 +71,41 @@ document.addEventListener('DOMContentLoaded', function () {
         item.addEventListener('click', () => {
             openModal(index);
         });
+    });
+
+    // Keyboard navigation handlers
+    function handleKeyDown(event, action) {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            action();
+        }
+    }
+
+    // Attach event listeners for navigation and close buttons
+    const nextBtn = document.querySelector('.carousel-next');
+    const prevBtn = document.querySelector('.carousel-prev');
+    const closeBtn = document.querySelector('.close');
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', nextSlide);
+        nextBtn.addEventListener('keydown', (e) => handleKeyDown(e, nextSlide));
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', prevSlide);
+        prevBtn.addEventListener('keydown', (e) => handleKeyDown(e, prevSlide));
+    }
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+        closeBtn.addEventListener('keydown', (e) => handleKeyDown(e, closeModal));
+    }
+
+    // Also allow closing the modal with the Escape key
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
     });
 
     setInterval(nextSlide, 5000);
