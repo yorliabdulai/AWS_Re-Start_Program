@@ -1,0 +1,3 @@
+## 2024-05-18 - Separating Interactive Controls from CSS Animated Containers
+**Learning:** Placing interactive controls (like carousel prev/next buttons) inside a container that undergoes CSS transforms (`translateX`) can cause the controls to animate away along with the content, making them inaccessible during transitions and breaking the visual layout. Furthermore, `onclick` handlers on standard `div` elements don't provide native keyboard support.
+**Action:** When building custom carousels, always separate the structural container for the sliding track from the static overlay container holding the navigation controls. Always enhance non-semantic clickable elements with `role="button"`, `tabindex="0"`, and specific `keydown` event listeners for `Enter` and `Space`.
