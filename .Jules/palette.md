@@ -1,0 +1,3 @@
+## 2024-05-24 - Carousel Accessibility and Architecture Improvements
+**Learning:** Found a common pattern where carousel navigation buttons are nested inside the sliding track container, which causes them to animate away along with the slides. Additionally, attaching click and keyboard events via `onclick` in HTML restricts scope and makes it difficult to maintain keyboard accessibility, especially when elements are non-semantic.
+**Action:** Always structurally separate navigation buttons from the `.carousel` sliding track. Use vanilla JS `addEventListener` inside `DOMContentLoaded` to attach both `click` and `keydown` (`Enter`, `Space`) events, keeping HTML clean and ensuring robust keyboard navigation.
