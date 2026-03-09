@@ -39,7 +39,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
+        currentIndex = (currentIndex + 1) % document.querySelectorAll('.carousel-item').length;
+        showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+        const totalItems = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex - 1 + totalItems) % totalItems;
         showSlide(currentIndex);
     }
 
@@ -60,11 +66,53 @@ document.addEventListener('DOMContentLoaded', function () {
         siteModal.style.display = 'none';
     };
 
-    // Attach click event listeners to carousel items
+    // Attach event listeners to carousel navigation
+    const prevButton = document.querySelector('.carousel-prev');
+    const nextButton = document.querySelector('.carousel-next');
+
+    if (prevButton) {
+        prevButton.addEventListener('click', prevSlide);
+        prevButton.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+    }
+
+    if (nextButton) {
+        nextButton.addEventListener('click', nextSlide);
+        nextButton.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            }
+        });
+    }
+
+    // Attach event listeners to close modal button
+    const closeBtn = document.querySelector('.close');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', window.closeModal);
+        closeBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                window.closeModal();
+            }
+        });
+    }
+
+    // Attach click and keydown event listeners to carousel items
     const carouselItems = document.querySelectorAll('.carousel-item');
     carouselItems.forEach((item, index) => {
         item.addEventListener('click', () => {
             openModal(index);
+        });
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal(index);
+            }
         });
     });
 
