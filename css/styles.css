@@ -143,3 +143,15 @@ header {
     margin-right: 20px; /* Adjust the margin as needed */
 }
 
+/* Accessibility focus styles */
+.carousel-item:focus-visible,
+.carousel-prev:focus-visible,
+.carousel-next:focus-visible,
+.close:focus-visible {
+    outline: 3px solid #005fcc;
+    outline-offset: 2px;
+}
+
+.carousel-item {
+    cursor: pointer;
+}
