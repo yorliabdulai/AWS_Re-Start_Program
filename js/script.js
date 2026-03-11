@@ -39,7 +39,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
+        const itemCount = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex + 1) % itemCount;
+        showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+        const itemCount = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex - 1 + itemCount) % itemCount;
         showSlide(currentIndex);
     }
 
@@ -55,10 +62,10 @@ document.addEventListener('DOMContentLoaded', function () {
         siteModal.style.display = 'block';
     }
 
-    window.closeModal = function () {
+    function closeModal() {
         const siteModal = document.getElementById('siteModal');
         siteModal.style.display = 'none';
-    };
+    }
 
     // Attach click event listeners to carousel items
     const carouselItems = document.querySelectorAll('.carousel-item');
@@ -67,6 +74,39 @@ document.addEventListener('DOMContentLoaded', function () {
             openModal(index);
         });
     });
+
+    const nextBtn = document.querySelector('.carousel-next');
+    if (nextBtn) {
+        nextBtn.addEventListener('click', nextSlide);
+        nextBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            }
+        });
+    }
+
+    const prevBtn = document.querySelector('.carousel-prev');
+    if (prevBtn) {
+        prevBtn.addEventListener('click', prevSlide);
+        prevBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+    }
+
+    const closeBtn = document.querySelector('.close');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+        closeBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                closeModal();
+            }
+        });
+    }
 
     setInterval(nextSlide, 5000);
 });
