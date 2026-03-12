@@ -1,0 +1,3 @@
+## 2024-05-24 - Carousel keyboard accessibility
+**Learning:** Carousel structural components and navigation buttons interact tightly with CSS transforms. When adding keyboard navigation, focusable navigation buttons should sit outside the `transform` container (e.g., the `.carousel` sliding track), otherwise they scroll out of view when the active slide changes, leading to a broken focus management experience.
+**Action:** When implementing keyboard navigation for custom carousels, always separate the structural navigation controls (prev/next buttons) in the DOM from the container that physically shifts position, and compute the number of items dynamically from the DOM instead of relying on external data states to avoid reference errors.
