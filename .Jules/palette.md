@@ -1,0 +1,3 @@
+## 2024-05-18 - Keyboard Accessibility and Sliding Track Layout
+**Learning:** Carousel navigation buttons must be structurally separated from the sliding track container in the DOM to ensure they remain static during CSS transforms, and converting non-semantic elements requires `role="button"`, `tabindex="0"`, and `keydown` event listeners for `Enter` and `Space` for full keyboard accessibility.
+**Action:** Always move static navigation UI out of moving transform containers, and strictly use semantic ARIA roles with matching keyboard event listeners when converting div elements into buttons.
