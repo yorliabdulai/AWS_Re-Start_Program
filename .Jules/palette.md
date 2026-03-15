@@ -1,0 +1,3 @@
+## 2025-01-20 - Non-Semantic Elements to Interactive Controls
+**Learning:** When converting non-semantic HTML elements (like `div` or `span`) into interactive controls (e.g., carousel navigation or close buttons), it is critical to include `role="button"`, `tabindex="0"`, and attach explicit `keydown` event listeners for `Enter` and `Space` to ensure keyboard accessibility. Visual focus indicators (`:focus-visible`) must also be explicitly defined.
+**Action:** Next time I encounter non-semantic interactive elements, I will automatically ensure they have a button role, tab sequence participation, semantic ARIA labels, visual focus indicators, and keyboard-triggered event listeners.
