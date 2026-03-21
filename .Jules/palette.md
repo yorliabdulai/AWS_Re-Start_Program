@@ -1,0 +1,3 @@
+## 2024-03-21 - Fix Carousel Navigation Accessibility and Structure
+**Learning:** Carousel navigation controls inside the track sliding container slide out of view with the items, causing layout and structural issues. Additionally, using standard `div` elements with inline `onclick` handlers creates an inaccessible interface for keyboard and screen reader users.
+**Action:** Move static UI controls outside of sliding tracks into the parent container. Replace non-semantic HTML `div`s with accessible properties (`role="button"`, `tabindex="0"`, `aria-label`), provide explicit focus states (`:focus-visible`), and map keyboard events (`Enter`, `Space`) for accessible interactions.
