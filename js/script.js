@@ -39,7 +39,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
+        const numItems = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex + 1) % numItems;
+        showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+        const numItems = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex - 1 + numItems) % numItems;
         showSlide(currentIndex);
     }
 
@@ -55,17 +62,64 @@ document.addEventListener('DOMContentLoaded', function () {
         siteModal.style.display = 'block';
     }
 
-    window.closeModal = function () {
+    function closeModal() {
         const siteModal = document.getElementById('siteModal');
         siteModal.style.display = 'none';
-    };
+    }
 
-    // Attach click event listeners to carousel items
+    const prevBtn = document.getElementById('prevBtn');
+    if (prevBtn) {
+        prevBtn.addEventListener('click', prevSlide);
+        prevBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+    }
+
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn) {
+        nextBtn.addEventListener('click', nextSlide);
+        nextBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            }
+        });
+    }
+
+    const closeBtn = document.getElementById('closeModalBtn');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+        closeBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                closeModal();
+            }
+        });
+    }
+
+    // Attach click and keyboard event listeners to carousel items
     const carouselItems = document.querySelectorAll('.carousel-item');
     carouselItems.forEach((item, index) => {
+        item.setAttribute('role', 'button');
+        item.setAttribute('tabindex', '0');
         item.addEventListener('click', () => {
             openModal(index);
         });
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal(index);
+            }
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
     });
 
     setInterval(nextSlide, 5000);
