@@ -45,15 +45,15 @@
                      Visitors are captivated by the serenity of the surroundings, making Wli Falls a popular destination for nature enthusiasts and hikers..</p>
                 </div>
             </div>
-            <div class="carousel-nav">
-                <div class="carousel-prev" onclick="prevSlide()">&#10094;</div>
-                <div class="carousel-next" onclick="nextSlide()">&#10095;</div>
-            </div>
+        </div>
+        <div class="carousel-nav">
+            <div id="prevBtn" class="carousel-prev" role="button" tabindex="0" aria-label="Previous image">&#10094;</div>
+            <div id="nextBtn" class="carousel-next" role="button" tabindex="0" aria-label="Next image">&#10095;</div>
         </div>
     </div>
     <div class="modal" id="siteModal">
         <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
+            <span id="closeModalBtn" class="close" role="button" tabindex="0" aria-label="Close modal">&times;</span>
             <div id="modalContent"></div>
         </div>
     </div>
