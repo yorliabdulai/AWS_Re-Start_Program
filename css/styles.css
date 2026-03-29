@@ -51,6 +51,11 @@ header {
     z-index: 1; /* Placed above images */
 }
 
+.carousel-prev:focus-visible, .carousel-next:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+}
+
 .carousel-prev {
     margin-left: 10px;
 }
