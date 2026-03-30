@@ -1,0 +1,3 @@
+## 2024-05-24 - Carousel Controls Accessibility & Layout
+**Learning:** In custom carousels, navigation buttons placed inside the sliding track container will move along with the slides during CSS transforms. This breaks the expected interaction model. Furthermore, custom `div`-based controls require full semantic enhancement (`role="button"`, `tabindex="0"`) and specific keyboard event listeners (`Enter` and `Space`) to be accessible.
+**Action:** When fixing or building carousels, ensure controls are structurally separated from the sliding track in the DOM, and apply full keyboard semantics and event handling to custom control elements.
