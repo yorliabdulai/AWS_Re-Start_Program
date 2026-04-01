@@ -1,0 +1,3 @@
+## 2024-05-15 - Interactive Carousel Controls Accessibility
+**Learning:** Placing interactive controls (like navigation arrows) inside a parent container that undergoes CSS transforms (like a sliding carousel track) causes the controls to move physically, making them disorienting or unreachable during transitions, and complicating screen reader targeting. Also, calculating boundaries from the live DOM instead of hardcoded data avoids ReferenceErrors when navigating.
+**Action:** Always structurally separate interactive control elements from the transformed container in the DOM. Ensure they receive `role="button"`, `tabindex="0"`, explicit `aria-label`s, and custom `keydown` support (`Enter` and `Space`), while dynamically querying bounds at interaction time.
