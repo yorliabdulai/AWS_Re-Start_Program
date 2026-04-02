@@ -1,0 +1,3 @@
+## 2024-05-24 - Interactive Controls Structural Independence
+**Learning:** When non-semantic elements (like `<div>` or `<span>`) are used as interactive controls (like carousel navigation or modal close buttons) within a container undergoing CSS transformations (e.g., sliding tracks), they must be structurally decoupled from the moving track in the DOM to prevent the controls from sliding out of view.
+**Action:** Always verify DOM structure around interactive controls, ensuring they exist outside the transforming element, and convert non-semantic controls by adding `role="button"`, `tabindex="0"`, `aria-label`, and explicit `keydown` listeners for `Enter` and `Space` for full keyboard accessibility.
