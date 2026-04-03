@@ -1,0 +1,3 @@
+## 2024-05-24 - Structural separation of controls and restoring native button semantics
+**Learning:** When building carousels, placing navigation controls inside the sliding track container causes the buttons themselves to animate away from the user when clicked. Also, using non-semantic `div` or `span` for interactive elements drops native keyboard accessibility and focus states.
+**Action:** Always structurally separate static navigation controls from animated track containers in the DOM. When converting non-semantic elements to interactive controls, explicitly add `role="button"`, `tabindex="0"`, `:focus-visible` styling, and JS `keydown` listeners for `Enter` and `Space` to ensure full keyboard operability.
