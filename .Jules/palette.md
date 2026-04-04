@@ -1,0 +1,3 @@
+## 2023-10-27 - Carousel Navigation Interactivity
+**Learning:** Carousel navigation buttons must be structurally separated from the sliding track container in the DOM (but kept within the overall container) to ensure they remain static and accessible during CSS transforms.
+**Action:** When implementing or fixing carousels, always verify that interactive controls are not nested within the moving track element to prevent scope and rendering issues.
