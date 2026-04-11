@@ -1,0 +1,3 @@
+## 2026-04-11 - Carousel Navigation DOM Structure and Accessibility
+**Learning:** Carousel navigation controls placed inside the sliding track container will move along with the items during CSS transforms, making them disappear or become unusable. Also, generic `div` elements used as buttons lack keyboard accessibility and screen reader support without explicit roles and attributes.
+**Action:** Always structurally separate navigation controls from the sliding track in the DOM so they remain static. Always convert non-semantic interactive elements to have `role="button"`, `tabindex="0"`, `aria-label`, and `keydown` event listeners for `Enter`/`Space`.
