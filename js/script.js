@@ -38,10 +38,37 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
+    function prevSlide() {
+        const items = document.querySelectorAll('.carousel-item');
+        currentIndex = (currentIndex - 1 + items.length) % items.length;
         showSlide(currentIndex);
     }
+
+    function nextSlide() {
+        const items = document.querySelectorAll('.carousel-item');
+        currentIndex = (currentIndex + 1) % items.length;
+        showSlide(currentIndex);
+    }
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    prevBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            prevSlide();
+        }
+    });
+
+    nextBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            nextSlide();
+        }
+    });
 
     function openModal(index) {
         const modalContent = document.getElementById('modalContent');
