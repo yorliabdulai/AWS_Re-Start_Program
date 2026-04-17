@@ -1,0 +1,3 @@
+## 2024-04-17 - Carousel Navigation Structure and Accessibility
+**Learning:** Carousel navigation controls placed inside the sliding track inherit CSS transforms and slide away when navigated, making them unusable. Additionally, using inline `onclick` handlers on non-semantic elements without keyboard event listeners causes ReferenceErrors and excludes keyboard users.
+**Action:** Structurally separate carousel navigation controls from the sliding track container in the DOM. When converting non-semantic HTML elements to interactive controls, always include `role="button"`, `tabindex="0"`, and explicit `keydown` event listeners for `Enter` and `Space` to ensure keyboard accessibility.
