@@ -39,9 +39,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
+        const slides = document.querySelectorAll('.carousel-item');
+        currentIndex = (currentIndex + 1) % slides.length;
         showSlide(currentIndex);
     }
+
+    function prevSlide() {
+        const slides = document.querySelectorAll('.carousel-item');
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        showSlide(currentIndex);
+    }
+
+    window.nextSlide = nextSlide;
+    window.prevSlide = prevSlide;
 
     function openModal(index) {
         const modalContent = document.getElementById('modalContent');
@@ -69,4 +79,25 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     setInterval(nextSlide, 5000);
+
+    const prevBtn = document.querySelector('.carousel-prev');
+    const nextBtn = document.querySelector('.carousel-next');
+
+    if (prevBtn) {
+        prevBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            }
+        });
+    }
 });
