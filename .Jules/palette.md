@@ -1,0 +1,3 @@
+## 2024-04-21 - Custom Interactive Controls Accessibility
+**Learning:** When non-semantic HTML elements like `<div>` or `<span>` are used as interactive UI controls (e.g., carousel arrows, close buttons) in a vanilla JS application, simply adding an `onclick` handler in the HTML is insufficient. Screen readers won't recognize them as buttons, and keyboard users cannot interact with them.
+**Action:** Always refactor such controls by moving event bindings into JS using `addEventListener`, assigning `role="button"` and `tabindex="0"`, adding descriptive `aria-label`s for screen readers when the element is icon-only, and explicitly listening for `keydown` events (specifically `Enter` and `Space` with `e.preventDefault()`) to ensure full keyboard operability.
