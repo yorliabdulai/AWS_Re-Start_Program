@@ -1,0 +1,3 @@
+## 2024-05-24 - Interactive Elements Accessibility Upgrade
+**Learning:** In vanilla JS setups, converting inline `onclick` handlers on `div` or `span` elements to full accessible components requires not only `role="button"`, `tabindex="0"`, and `aria-label`, but also requires dedicated `keydown` event listeners that explicitly trigger the action on "Enter" and "Space" (with `e.preventDefault()` to stop scrolling) since browsers don't do this automatically for non-native button tags.
+**Action:** Always pair `tabindex="0"` and `role="button"` on non-native controls with JavaScript logic to listen for "Enter" and "Space" events to meet baseline keyboard interaction expectations.
