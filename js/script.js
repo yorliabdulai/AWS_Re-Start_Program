@@ -26,6 +26,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     ];
 
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    const numSlides = carouselItems.length;
+
     function showSlide(index) {
         if (!isTransitioning) {
             isTransitioning = true;
@@ -39,8 +42,36 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
+        currentIndex = (currentIndex + 1) % numSlides;
         showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + numSlides) % numSlides;
+        showSlide(currentIndex);
+    }
+
+    const prevBtn = document.querySelector('.carousel-prev');
+    const nextBtn = document.querySelector('.carousel-next');
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', prevSlide);
+        prevBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', nextSlide);
+        nextBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            }
+        });
     }
 
     function openModal(index) {
@@ -61,7 +92,6 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     // Attach click event listeners to carousel items
-    const carouselItems = document.querySelectorAll('.carousel-item');
     carouselItems.forEach((item, index) => {
         item.addEventListener('click', () => {
             openModal(index);
