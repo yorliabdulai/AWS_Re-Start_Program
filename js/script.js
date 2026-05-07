@@ -38,8 +38,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    function prevSlide() {
+        const items = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex - 1 + items) % items;
+        showSlide(currentIndex);
+    }
+
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
+        const items = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex + 1) % items;
         showSlide(currentIndex);
     }
 
@@ -55,16 +62,40 @@ document.addEventListener('DOMContentLoaded', function () {
         siteModal.style.display = 'block';
     }
 
-    window.closeModal = function () {
+    function closeModal() {
         const siteModal = document.getElementById('siteModal');
         siteModal.style.display = 'none';
-    };
+    }
+
+    // Helper to add accessibility buttons
+    function addA11yBtn(selector, action) {
+        const el = document.querySelector(selector);
+        if (el) {
+            el.addEventListener('click', action);
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    action();
+                }
+            });
+        }
+    }
+
+    addA11yBtn('.carousel-prev', prevSlide);
+    addA11yBtn('.carousel-next', nextSlide);
+    addA11yBtn('.close', closeModal);
 
     // Attach click event listeners to carousel items
     const carouselItems = document.querySelectorAll('.carousel-item');
     carouselItems.forEach((item, index) => {
         item.addEventListener('click', () => {
             openModal(index);
+        });
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal(index);
+            }
         });
     });
 
