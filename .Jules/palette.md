@@ -1,0 +1,3 @@
+## 2024-03-24 - Accessibility bindings for inline interactive elements
+**Learning:** When retrofitting accessibility on interactive vanilla JS/HTML structures like carousels without standard buttons, inline `onclick` attributes impede proper keyboard access because they don't natively capture `Enter` and `Space` `keydown` events.
+**Action:** Always migrate away from inline `onclick` to encapsulated event listeners in JS, and use a unified helper (like `addA11yBtn`) that binds both `click` and `keydown` for accessible interactivity alongside proper ARIA attributes (`role="button"`, `tabindex="0"`, `aria-label`).
