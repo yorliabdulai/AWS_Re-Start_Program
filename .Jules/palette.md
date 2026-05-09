@@ -1,0 +1,3 @@
+## 2024-05-09 - Custom Carousel Accessibility
+**Learning:** Custom interactive elements (like `div`-based carousel controls) frequently lack keyboard support and ARIA context, and scope issues can prevent global functions from working correctly as inline event handlers.
+**Action:** When improving custom components, replace inline event handlers with event listeners in `DOMContentLoaded`, calculate DOM lengths dynamically instead of relying on global variables to prevent ReferenceErrors, and always add `role="button"`, `tabindex="0"`, `aria-label`, and keyboard (`Enter` and `Space`) event listeners.
