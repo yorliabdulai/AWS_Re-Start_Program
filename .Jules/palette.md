@@ -1,0 +1,3 @@
+## 2024-05-11 - Semantic Event Listeners for Custom UI
+**Learning:** Attaching event listeners via inline `onclick` attributes in HTML leads to brittle UI and scope pollution. When enhancing accessibility, ARIA controls and `keydown` handling must be implemented programmatically for elements functioning as custom UI components, particularly when default browser focus states need integration.
+**Action:** Always prefer attaching semantic roles, `tabindex`, and interactive bindings using `addEventListener` in JavaScript within a `DOMContentLoaded` block over inline attributes to ensure better maintainability and accessible focus handling.
