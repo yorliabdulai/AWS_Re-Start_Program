@@ -1,0 +1,3 @@
+## 2024-05-13 - Keyboard Accessibility on Custom UI Elements
+**Learning:** Adding keyboard support (Enter/Space) and explicit ARIA roles/labels to visual, custom UI elements (like a carousel prev/next arrow built with non-semantic div spans) prevents screen reader and keyboard user exclusion. Also learned that when attaching event listeners instead of using inline 'onclick', it's safer to recalculate component elements via document.querySelectorAll during navigation to avoid issues with potential asynchronous changes or variable scope.
+**Action:** Always add tabindex="0", role="button", aria-label, and keydown event listeners for 'Enter' and 'Space' when changing non-interactive div elements into actionable buttons, avoiding custom CSS states if not needed.
