@@ -1,0 +1,3 @@
+## 2024-05-14 - Accessible JavaScript Carousel Controls
+**Learning:** Vanilla JS interactive elements without native HTML equivalents (like a custom carousel using `div` elements) require manual implementation of keyboard accessibility and focus management. When adding keyboard events, explicitly checking for 'Enter' and 'Space' keys and calling `e.preventDefault()` is vital to prevent unintended default browser behavior (like page scrolling on Space) while ensuring the element triggers correctly.
+**Action:** When converting non-semantic HTML elements to interactive controls in vanilla JavaScript, always include `role="button"`, `tabindex="0"`, explicit ARIA labels, and `keydown` event listeners that explicitly handle `Enter` and `Space` alongside `e.preventDefault()`.
