@@ -38,8 +38,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    function prevSlide() {
+        const totalItems = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+        showSlide(currentIndex);
+    }
+
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
+        const totalItems = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex + 1) % totalItems;
         showSlide(currentIndex);
     }
 
@@ -55,10 +62,35 @@ document.addEventListener('DOMContentLoaded', function () {
         siteModal.style.display = 'block';
     }
 
-    window.closeModal = function () {
+    function closeModal() {
         const siteModal = document.getElementById('siteModal');
         siteModal.style.display = 'none';
-    };
+    }
+
+    // Attach event listeners for accessibility
+    const prevBtn = document.querySelector('.carousel-prev');
+    const nextBtn = document.querySelector('.carousel-next');
+    const closeBtn = document.querySelector('.close');
+
+    function handleKeydown(e, action) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            action();
+        }
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', prevSlide);
+        prevBtn.addEventListener('keydown', (e) => handleKeydown(e, prevSlide));
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener('click', nextSlide);
+        nextBtn.addEventListener('keydown', (e) => handleKeydown(e, nextSlide));
+    }
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+        closeBtn.addEventListener('keydown', (e) => handleKeydown(e, closeModal));
+    }
 
     // Attach click event listeners to carousel items
     const carouselItems = document.querySelectorAll('.carousel-item');
@@ -66,6 +98,9 @@ document.addEventListener('DOMContentLoaded', function () {
         item.addEventListener('click', () => {
             openModal(index);
         });
+        item.setAttribute('role', 'button');
+        item.setAttribute('tabindex', '0');
+        item.addEventListener('keydown', (e) => handleKeydown(e, () => openModal(index)));
     });
 
     setInterval(nextSlide, 5000);

@@ -1,0 +1,3 @@
+## 2024-05-24 - Interactive Controls for Non-Semantic Elements
+**Learning:** When converting non-semantic elements like `div` or `span` into interactive controls (like icon-only buttons), they lack intrinsic accessibility. A screen reader won't announce them as interactive, and keyboard users won't be able to reach or activate them.
+**Action:** Always add `role="button"`, `tabindex="0"`, and an explicit `aria-label` to provide context. Furthermore, explicitly add `keydown` event listeners for 'Enter' and 'Space' (calling `e.preventDefault()` for Space to avoid scrolling) to mirror native `<button>` behavior.
