@@ -1,0 +1,3 @@
+## 2024-05-18 - Semantic HTML Controls and Block-scoped Events
+**Learning:** For non-semantic HTML controls (like `div` and `span`) functioning as buttons, standard inline attributes (`onclick`) don't naturally extend to keyboard support or ARIA. Implementing keyboard navigation via inline attributes is prone to repetition and scoping problems.
+**Action:** Always add semantic HTML attributes (`role="button"`, `tabindex="0"`, `aria-label`) to non-semantic interactive elements. Use block-scoped event listeners via `addEventListener` for both `click` and `keydown` (`Enter`/`Space` with `e.preventDefault()`) to ensure complete accessibility without ReferenceErrors or screen-reader gaps.
