@@ -1,0 +1,3 @@
+## 2024-06-25 - Accessibility Attributes for Interactive Elements
+**Learning:** For static sites using vanilla JS, inline `onclick` attributes applied outside of `DOMContentLoaded` can encounter scope issues. Also, standard screen readers and keyboards require that any interactive `div` replacing standard buttons must use `role="button"`, `tabindex="0"`, and have explicit `Enter`/`Space` keydown event handlers mapped (while ensuring `e.preventDefault()` stops default scrolling behavior on Space).
+**Action:** Always prefer attaching event listeners within the script's DOMContentLoaded scope rather than inline HTML handlers. Whenever converting non-semantic elements into buttons, I must add `role="button"`, `tabindex="0"`, and map `click`, `Enter`, and `Space` explicitly.
