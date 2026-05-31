@@ -38,8 +38,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + document.querySelectorAll('.carousel-item').length) % document.querySelectorAll('.carousel-item').length;
+        showSlide(currentIndex);
+    }
+
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
+        currentIndex = (currentIndex + 1) % document.querySelectorAll('.carousel-item').length;
         showSlide(currentIndex);
     }
 
@@ -55,16 +60,58 @@ document.addEventListener('DOMContentLoaded', function () {
         siteModal.style.display = 'block';
     }
 
-    window.closeModal = function () {
+    function closeModal() {
         const siteModal = document.getElementById('siteModal');
         siteModal.style.display = 'none';
-    };
+    }
 
-    // Attach click event listeners to carousel items
+    // Attach click and keyboard event listeners to navigation controls
+    const prevBtn = document.querySelector('.carousel-prev');
+    if (prevBtn) {
+        prevBtn.addEventListener('click', prevSlide);
+        prevBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+    }
+
+    const nextBtn = document.querySelector('.carousel-next');
+    if (nextBtn) {
+        nextBtn.addEventListener('click', nextSlide);
+        nextBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            }
+        });
+    }
+
+    const closeBtn = document.querySelector('.close');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+        closeBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                closeModal();
+            }
+        });
+    }
+
+    // Attach click and keyboard event listeners to carousel items
     const carouselItems = document.querySelectorAll('.carousel-item');
     carouselItems.forEach((item, index) => {
+        item.setAttribute('role', 'button');
+        item.setAttribute('tabindex', '0');
         item.addEventListener('click', () => {
             openModal(index);
+        });
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal(index);
+            }
         });
     });
 
