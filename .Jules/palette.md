@@ -1,0 +1,3 @@
+## 2024-05-15 - Vanilla JS Event Bindings for Non-Semantic Controls
+**Learning:** When converting non-semantic HTML elements (like `div`) into interactive controls, relying on inline `onclick` handlers misses keyboard accessibility. Furthermore, attaching vanilla JS `keydown` listeners for 'Enter' and 'Space' must include `e.preventDefault()` to stop unintended browser behavior, such as the page scrolling when the user presses 'Space'.
+**Action:** Always attach event listeners programmatically (e.g., in `DOMContentLoaded`) rather than using inline attributes. For non-semantic controls, ensure `role="button"`, `tabindex="0"`, and explicit `keydown` listeners with `e.preventDefault()` for 'Enter' and 'Space' are implemented.
