@@ -1,0 +1,3 @@
+## 2024-05-15 - Migrate inline handlers to accessible DOM events
+**Learning:** Non-semantic elements (like divs/spans) acting as interactive controls using inline `onclick` attributes pose severe accessibility and scoping issues. Screen readers fail to recognize them as interactive, and keyboard users cannot navigate to or activate them. Additionally, inline handlers often lead to scope-relatedReferenceErrors.
+**Action:** Always migrate inline `onclick` handlers to `addEventListener` within the `DOMContentLoaded` block. Ensure non-semantic controls are given `role="button"`, `tabindex="0"`, and explicit `keydown` event listeners (handling 'Enter' and 'Space' with `e.preventDefault()`) to ensure full keyboard and screen reader accessibility.
