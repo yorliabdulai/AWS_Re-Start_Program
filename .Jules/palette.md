@@ -1,0 +1,3 @@
+## 2025-01-30 - Accessible Interactive Controls
+**Learning:** Using inline 'onclick' attributes on non-semantic div elements creates a dual failure: it breaks keyboard accessibility and causes silent reference errors when handlers are scoped within DOMContentLoaded.
+**Action:** Always use role="button" and tabindex="0" on interactive non-semantic elements, and attach explicit click and keydown (Enter/Space) event listeners via addEventListener to ensure robust accessibility and scope resolution.
