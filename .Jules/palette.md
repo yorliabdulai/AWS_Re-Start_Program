@@ -1,0 +1,3 @@
+## 2024-05-15 - Interactive Div Accessibility & Scope Issues
+**Learning:** Non-semantic 'div' elements were used as interactive controls with inline 'onclick' handlers inside a DOMContentLoaded block, causing scope ReferenceErrors and missing keyboard focus/ARIA labels.
+**Action:** Use addEventListener inside DOMContentLoaded, and ensure non-semantic interactive controls include role="button", tabindex="0", and explicit keydown listeners for Enter/Space.
