@@ -1,0 +1,3 @@
+## 2024-10-24 - Accessibility and Event Scope in Vanilla JS
+**Learning:** Using inline `onclick` handlers for interactive elements like carousel controls causes ReferenceErrors if the functions are defined inside `DOMContentLoaded`. Also, `div` and `span` tags used as buttons lack keyboard focus and screen reader support without proper ARIA and tabindex attributes.
+**Action:** Always convert non-semantic interactive elements by adding `role="button"`, `tabindex="0"`, and `aria-label`. Attach event listeners (handling both `click` and `keydown` for Space/Enter with `e.preventDefault()`) directly in JS inside the `DOMContentLoaded` block to prevent scope issues and ensure full accessibility.

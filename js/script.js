@@ -39,7 +39,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function nextSlide() {
-        currentIndex = (currentIndex + 1) % siteData.length;
+        const itemCount = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex + 1) % itemCount;
+        showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+        const itemCount = document.querySelectorAll('.carousel-item').length;
+        currentIndex = (currentIndex - 1 + itemCount) % itemCount;
         showSlide(currentIndex);
     }
 
@@ -55,10 +62,31 @@ document.addEventListener('DOMContentLoaded', function () {
         siteModal.style.display = 'block';
     }
 
-    window.closeModal = function () {
+    function closeModal() {
         const siteModal = document.getElementById('siteModal');
         siteModal.style.display = 'none';
-    };
+    }
+
+    // Utility function to bind click and keydown (Enter/Space) events
+    function addAccessibleClickListener(element, callback) {
+        if (!element) return;
+        element.addEventListener('click', callback);
+        element.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                callback();
+            }
+        });
+    }
+
+    // Attach event listeners to accessible controls
+    const prevBtn = document.querySelector('.carousel-prev');
+    const nextBtn = document.querySelector('.carousel-next');
+    const closeBtn = document.querySelector('.close');
+
+    addAccessibleClickListener(prevBtn, prevSlide);
+    addAccessibleClickListener(nextBtn, nextSlide);
+    addAccessibleClickListener(closeBtn, closeModal);
 
     // Attach click event listeners to carousel items
     const carouselItems = document.querySelectorAll('.carousel-item');
